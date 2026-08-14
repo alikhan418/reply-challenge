@@ -1,0 +1,705 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>One Important Question 💌</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      font-family: Arial, Helvetica, sans-serif;
+
+      background:
+        radial-gradient(circle at 15% 20%, #ffd6e7, transparent 30%),
+        radial-gradient(circle at 85% 80%, #ffc4d9, transparent 30%),
+        linear-gradient(135deg, #fff1f7, #ffe0ec);
+
+      color: #4a2634;
+    }
+
+    /* Floating background hearts */
+    .heart {
+      position: fixed;
+      bottom: -40px;
+
+      color: rgba(255, 80, 130, 0.35);
+      font-size: 22px;
+
+      pointer-events: none;
+
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+
+      15% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Main card */
+    .card {
+      width: min(92%, 500px);
+      min-height: 460px;
+
+      padding: 40px 25px;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      text-align: center;
+
+      position: relative;
+
+      background: rgba(255, 255, 255, 0.82);
+
+      backdrop-filter: blur(15px);
+
+      border: 1px solid rgba(255, 255, 255, 0.9);
+
+      border-radius: 30px;
+
+      box-shadow:
+        0 25px 70px rgba(255, 87, 135, 0.22);
+    }
+
+    /* Main content */
+    .main-content {
+      width: 100%;
+    }
+
+    .emoji {
+      font-size: 65px;
+      margin-bottom: 20px;
+
+      animation: bounce 1.8s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    h1 {
+      font-size: clamp(28px, 7vw, 42px);
+      line-height: 1.15;
+
+      margin-bottom: 15px;
+    }
+
+    .question {
+      font-size: clamp(17px, 4vw, 21px);
+      line-height: 1.5;
+
+      color: #714556;
+
+      margin-bottom: 25px;
+    }
+
+    /*
+      BUTTON AREA
+
+      Iski fixed height rakhi hai taake
+      runaway button card se bahar na nikle.
+    */
+    .buttons {
+      width: 100%;
+      height: 170px;
+
+      position: relative;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    button {
+      border: none;
+
+      border-radius: 50px;
+
+      padding: 15px 28px;
+
+      font-size: 17px;
+      font-weight: bold;
+
+      cursor: pointer;
+
+      white-space: nowrap;
+
+      -webkit-tap-highlight-color: transparent;
+
+      transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    /* YES button */
+    #yesBtn {
+      background: linear-gradient(
+        135deg,
+        #ff4f87,
+        #ff76a5
+      );
+
+      color: white;
+
+      box-shadow:
+        0 10px 25px rgba(255, 79, 135, 0.3);
+
+      position: relative;
+
+      z-index: 5;
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.08);
+
+      box-shadow:
+        0 14px 30px rgba(255, 79, 135, 0.4);
+    }
+
+    /*
+      NO BUTTON
+
+      Initially YES ke paas hota hai.
+      JavaScript isko buttons area ke andar move karega.
+    */
+    #noBtn {
+      background: #f3edf0;
+
+      color: #765966;
+
+      position: absolute;
+
+      z-index: 10;
+
+      transition:
+        left 0.25s ease,
+        top 0.25s ease,
+        transform 0.2s ease;
+    }
+
+    /* Small text */
+    .small-text {
+      margin-top: 10px;
+
+      font-size: 12px;
+
+      color: #a47b89;
+    }
+
+    /* Success screen */
+    .success {
+      display: none;
+
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      width: 100%;
+    }
+
+    .success.show {
+      display: flex;
+    }
+
+    .success .big-heart {
+      font-size: 90px;
+
+      margin-bottom: 20px;
+
+      animation: heartBeat 1s infinite;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.18);
+      }
+    }
+
+    .success h2 {
+      font-size: 34px;
+
+      margin-bottom: 12px;
+
+      color: #ff4f87;
+    }
+
+    .success p {
+      font-size: 19px;
+
+      color: #714556;
+
+      line-height: 1.5;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* Mobile */
+    @media (max-width: 500px) {
+
+      .card {
+        min-height: 450px;
+
+        padding:
+          30px
+          15px;
+      }
+
+      .buttons {
+        height: 180px;
+      }
+
+      button {
+        padding: 14px 20px;
+
+        font-size: 15px;
+      }
+
+      .emoji {
+        font-size: 55px;
+      }
+    }
+  </style>
+</head>
+
+
+<body>
+
+  <!-- Background hearts -->
+
+  <div
+    class="heart"
+    style="left: 8%; animation-duration: 7s; animation-delay: 0s;"
+  >
+    ♥
+  </div>
+
+  <div
+    class="heart"
+    style="left: 20%; animation-duration: 9s; animation-delay: 2s;"
+  >
+    ♡
+  </div>
+
+  <div
+    class="heart"
+    style="left: 35%; animation-duration: 8s; animation-delay: 1s;"
+  >
+    ♥
+  </div>
+
+  <div
+    class="heart"
+    style="left: 55%; animation-duration: 10s; animation-delay: 3s;"
+  >
+    ♡
+  </div>
+
+  <div
+    class="heart"
+    style="left: 72%; animation-duration: 7s; animation-delay: 1s;"
+  >
+    ♥
+  </div>
+
+  <div
+    class="heart"
+    style="left: 88%; animation-duration: 9s; animation-delay: 4s;"
+  >
+    ♡
+  </div>
+
+
+  <!-- Main card -->
+
+  <div class="card">
+
+    <!-- Question screen -->
+
+    <div
+      class="main-content"
+      id="mainContent"
+    >
+
+      <div class="emoji">
+      
+      </div>
+
+      <h1>
+       
+      </h1>
+
+      <p class="question">
+        When will you start replying on time?😭
+      </p>
+
+
+      <!-- Buttons -->
+
+      <div
+        class="buttons"
+        id="buttonArea"
+      >
+
+        <button
+          id="yesBtn"
+        >
+          Abhi Se ❤️
+        </button>
+
+
+        <button
+          id="noBtn"
+        >
+          Kabhi Nahi 😭
+        </button>
+
+      </div>
+
+
+      <div class="small-text">
+       
+      </div>
+
+    </div>
+
+
+    <!-- Success screen -->
+
+    <div
+      class="success"
+      id="success"
+    >
+
+      <div class="big-heart">
+        
+      </div>
+
+      <h2>
+        Yesss! 🥹
+      </h2>
+
+      <p>
+        Good choice! ❤️
+        <br>
+        Ab dekhte hain reply
+        <br>
+        
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <script>
+
+    const noBtn =
+      document.getElementById("noBtn");
+
+    const yesBtn =
+      document.getElementById("yesBtn");
+
+    const buttonArea =
+      document.getElementById("buttonArea");
+
+    const mainContent =
+      document.getElementById("mainContent");
+
+    const success =
+      document.getElementById("success");
+
+
+    /*
+      RUNAWAY BUTTON
+
+      Button sirf .buttons area ke
+      andar move karega.
+    */
+
+    function moveNoButton() {
+
+      const areaRect =
+        buttonArea.getBoundingClientRect();
+
+      const buttonRect =
+        noBtn.getBoundingClientRect();
+
+
+      const padding = 10;
+
+
+      /*
+        Available movement area
+      */
+
+      const maxX =
+        areaRect.width -
+        buttonRect.width -
+        padding * 2;
+
+      const maxY =
+        areaRect.height -
+        buttonRect.height -
+        padding * 2;
+
+
+      /*
+        Random position
+      */
+
+      const randomX =
+        padding +
+        Math.random() *
+        Math.max(0, maxX);
+
+
+      const randomY =
+        padding +
+        Math.random() *
+        Math.max(0, maxY);
+
+
+      /*
+        Position set
+      */
+
+      noBtn.style.left =
+        randomX + "px";
+
+      noBtn.style.top =
+        randomY + "px";
+    }
+
+
+    /*
+      Desktop:
+
+      Mouse button ke paas aaye
+      to button bhaag jayega.
+    */
+
+    noBtn.addEventListener(
+      "mouseenter",
+      function() {
+
+        moveNoButton();
+
+      }
+    );
+
+
+    /*
+      Mobile:
+
+      Touch karne par button
+      bhaag jayega.
+    */
+
+    noBtn.addEventListener(
+      "touchstart",
+      function(event) {
+
+        event.preventDefault();
+
+        moveNoButton();
+
+      },
+      {
+        passive: false
+      }
+    );
+
+
+    /*
+      Agar click somehow ho jaye
+      tab bhi button move karega.
+    */
+
+    noBtn.addEventListener(
+      "click",
+      function(event) {
+
+        event.preventDefault();
+
+        moveNoButton();
+
+      }
+    );
+
+
+    /*
+      YES BUTTON
+
+      Click karne par success screen.
+    */
+
+    yesBtn.addEventListener(
+      "click",
+      function() {
+
+        mainContent.classList.add(
+          "hidden"
+        );
+
+        success.classList.add(
+          "show"
+        );
+
+        createHearts();
+
+      }
+    );
+
+
+    /*
+      Success screen par
+      hearts create karna.
+    */
+
+    function createHearts() {
+
+      for (
+        let i = 0;
+        i < 30;
+        i++
+      ) {
+
+        const heart =
+          document.createElement("div");
+
+
+        heart.inner =
+          Math.random() > 0.5
+            ? "❤️"
+            : "💖";
+
+
+        heart.style.position =
+          "fixed";
+
+
+        heart.style.left =
+          Math.random() * 100 + "%";
+
+
+        heart.style.bottom =
+          "-40px";
+
+
+        heart.style.fontSize =
+          15 +
+          Math.random() * 25 +
+          "px";
+
+
+        heart.style.zIndex =
+          "100";
+
+
+        heart.style.pointerEvents =
+          "none";
+
+
+        heart.style.animation =
+          `floatUp ${
+            3 + Math.random() * 4
+          }s linear forwards`;
+
+
+        document.body.appendChild(
+          heart
+        );
+
+
+        setTimeout(
+          () => {
+            heart.remove();
+          },
+          7000
+        );
+
+      }
+    }
+
+
+    /*
+      Page load hote hi
+      NO button ko initial position do.
+    */
+
+    window.addEventListener(
+      "load",
+      function() {
+
+        /*
+          Pehli position manually
+          YES ke paas.
+        */
+
+        const areaRect =
+          buttonArea.getBoundingClientRect();
+
+        const buttonRect =
+          noBtn.getBoundingClientRect();
+
+
+        noBtn.style.left =
+          (
+            areaRect.width / 2 +
+            15
+          ) + "px";
+
+
+        noBtn.style.top =
+          (
+            areaRect.height / 2 -
+            buttonRect.height / 2
+          ) + "px";
+
+      }
+    );
+
+  </script>
+
+</body>
+</html>
+```
